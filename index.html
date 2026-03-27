@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Script Access</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: #05070d;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  color: white;
+}
+
+.card {
+  background: #0c1018;
+  padding: 30px;
+  border-radius: 12px;
+  width: 320px;
+  text-align: center;
+  box-shadow: 0 0 25px rgba(0,0,0,0.6);
+  border: 1px solid rgba(255,255,255,0.05);
+}
+
+.icon {
+  width: 40px;
+  height: 40px;
+  margin: 0 auto 10px;
+  background: #00ff88;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: black;
+  font-weight: bold;
+  box-shadow: 0 0 15px #00ff88, 0 0 30px #00ff88;
+}
+
+h2 {
+  margin: 10px 0 5px;
+  font-size: 18px;
+}
+
+p {
+  font-size: 12px;
+  color: #aaa;
+}
+
+.script-box {
+  background: #06080f;
+  padding: 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  color: #ccc;
+  word-break: break-all;
+  margin: 10px 0;
+}
+
+button {
+  width: 100%;
+  padding: 10px;
+  background: #121826;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1a2233;
+}
+
+.footer {
+  font-size: 10px;
+  color: #555;
+  margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <div class="icon">✔</div>
+
+  <h2>Script Ready</h2>
+  <p>This script is permanent and does not change.</p>
+
+  <div class="script-box" id="script">
+    loadstring(game:HttpGet("https://api.luarmor.net/files/v4/loaders/638e7b14fa9d2ef2663f245741e50f09.lua"))()
+  </div>
+
+  <button onclick="copyScript()">Copy Script</button>
+
+  <div class="footer">Terms • Support • Discord</div>
+</div>
+
+<script>
+function copyScript() {
+  const script = document.getElementById("script").innerText;
+  navigator.clipboard.writeText(script);
+
+  const btn = document.querySelector("button");
+  btn.innerText = "Copied!";
+
+  setTimeout(() => {
+    btn.innerText = "Copy Script";
+  }, 1500);
+}
+</script>
+
+</body>
+</html>
